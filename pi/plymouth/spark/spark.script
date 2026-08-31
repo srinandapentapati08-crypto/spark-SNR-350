@@ -1,0 +1,25 @@
+// Minimal Plymouth script theme: cosmic-black background, centered
+// pulsing dot, "SPARK" wordmark — same visual language as the
+// in-app BootScreen, so the splash and the React boot animation
+// read as one continuous sequence instead of two different screens.
+
+Window.SetBackgroundTopColor(0.02, 0.03, 0.04);
+Window.SetBackgroundBottomColor(0.02, 0.03, 0.04);
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 40);
+
+fun pulse_callback() {
+    t = Plymouth.GetTime();
+    scale = 1 + 0.08 * Math.Sin(t * 4);
+    logo.sprite.SetOpacity(0.6 + 0.4 * Math.Sin(t * 4));
+}
+Plymouth.SetRefreshFunction(pulse_callback);
+
+fun message_callback(text) {
+    // Called on boot messages (e.g. fsck); intentionally left blank —
+    // a kiosk splash should never surface raw boot text to the rider.
+}
+Plymouth.SetMessageFunction(message_callback);

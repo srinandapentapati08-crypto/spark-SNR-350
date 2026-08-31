@@ -1,0 +1,230 @@
+/*
+  SPARK Design Tokens — v0.3.1
+  ─────────────────────────────────────────────────────────────────
+  Responsive-first. All layout-critical values use clamp() or
+  viewport-relative units so the OS looks identical on:
+    • 480×800  (Raspberry Pi TFT — primary target)
+    • 800×480  (landscape automotive display)
+    • 1280×800 (large dash screen)
+    • Desktop browser (dev / demo)
+
+  Rule: no fixed px in components for font-size, spacing, or
+  touch targets. Everything references a token.
+*/
+
+/* ═══════════════════════════════════════════════════════════════
+   FOUNDATION — Shared primitives and invariants
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Responsive base ──────────────────────────────────────── */
+  /* font-size on :root drives all rem values.
+     clamp(floor, fluid, ceiling):
+       480px wide  → ~13px
+       800px wide  → ~14.4px (1.8vw)
+       1280px wide → 16px (capped)                             */
+  font-size: clamp(13px, 1.8vw, 16px);
+
+  /* ── Palette ───────────────────────────────────────────────── */
+  --spark-black:         #000000;
+  --spark-cosmic:        #05070a;
+  --spark-graphite:      #0e1116;
+  --spark-graphite-2:    #141820;
+  --spark-slate:         #1c2130;
+  --spark-slate-2:       #232d40;
+  --spark-slate-3:       #2e3a50;
+  --spark-slate-4:       #3a4a63;
+
+  --spark-blue:          #3d7dff;
+  --spark-blue-bright:   #5b93ff;
+  --spark-blue-pale:     #7aabff;
+  --spark-cyan:          #3dd9d6;
+  --spark-cyan-bright:   #5be3e0;
+
+  --spark-danger:        #ff4d4d;
+  --spark-danger-muted:  rgba(255,77,77,.14);
+  --spark-warning:       #ffb020;
+  --spark-warning-muted: rgba(255,176,32,.14);
+  --spark-success:       #2ed68a;
+  --spark-success-muted: rgba(46,214,138,.14);
+  --spark-info:          #3b9eff;
+  --spark-info-muted:    rgba(59,158,255,.14);
+
+  /* ── Typography scale — all rem so they flex with base ────── */
+  --spark-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --spark-font-body:    "Inter", system-ui, sans-serif;
+  --spark-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale (rem = relative to :root font-size above) */
+  --spark-text-2xs:  0.625rem;   /* ~8px  at 13px base */
+  --spark-text-xs:   0.75rem;    /* ~10px */
+  --spark-text-sm:   0.8125rem;  /* ~10.5px */
+  --spark-text-md:   0.875rem;   /* ~11px */
+  --spark-text-base: 1rem;       /* ~13px */
+  --spark-text-lg:   1.125rem;   /* ~14.5px */
+  --spark-text-xl:   1.375rem;   /* ~18px */
+  --spark-text-2xl:  1.625rem;   /* ~21px */
+  --spark-text-3xl:  2rem;       /* ~26px */
+
+  /* ── Spacing scale ────────────────────────────────────────── */
+  /* These clamp between a min (small screens) and max (large) */
+  --spark-space-1:  clamp(3px,  0.4vw, 5px);
+  --spark-space-2:  clamp(5px,  0.7vw, 8px);
+  --spark-space-3:  clamp(8px,  1vw,   12px);
+  --spark-space-4:  clamp(10px, 1.3vw, 16px);
+  --spark-space-5:  clamp(12px, 1.6vw, 20px);
+  --spark-space-6:  clamp(14px, 1.9vw, 24px);
+  --spark-space-8:  clamp(18px, 2.4vw, 32px);
+
+  /* ── Layout heights ───────────────────────────────────────── */
+  --spark-statusbar-h:  clamp(46px, 7svh,  60px);
+  --spark-dock-h:       clamp(64px, 9svh,  80px);
+  --spark-dock-btn-w:   clamp(56px, 9vw,   80px);
+  --spark-dock-btn-h:   clamp(44px, 7svh,  60px);
+
+  /* ── Content padding ──────────────────────────────────────── */
+  --spark-content-px:   clamp(12px, 2vw, 20px);
+  --spark-content-py:   clamp(10px, 1.5svh, 18px);
+
+  /* ── Touch targets — gloved hands ───────────────────────── */
+  --spark-touch-target: clamp(44px, 8svh, 64px);
+  --spark-touch-min:    44px;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --spark-dur-instant:  60ms;
+  --spark-dur-fast:     130ms;
+  --spark-dur-base:     220ms;
+  --spark-dur-slow:     380ms;
+  --spark-dur-enter:    300ms;
+  --spark-dur-exit:     200ms;
+  --spark-ease:         cubic-bezier(0.22, 1, 0.36, 1);
+  --spark-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --spark-ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spark-ease-sharp:   cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* ── Geometry ─────────────────────────────────────────────── */
+  --spark-r-xs:   clamp(4px,  0.5vw, 6px);
+  --spark-r-sm:   clamp(7px,  0.9vw, 10px);
+  --spark-r-md:   clamp(11px, 1.4vw, 16px);
+  --spark-r-lg:   clamp(14px, 1.8vw, 22px);
+  --spark-r-xl:   clamp(18px, 2.3vw, 28px);
+  --spark-r-2xl:  clamp(24px, 3vw,   36px);
+  --spark-r-full: 9999px;
+
+  /* ── Legacy aliases (backward compat) ────────────────────── */
+  --spark-radius-xs:   var(--spark-r-xs);
+  --spark-radius-sm:   var(--spark-r-sm);
+  --spark-radius-md:   var(--spark-r-md);
+  --spark-radius-lg:   var(--spark-r-lg);
+  --spark-radius-xl:   var(--spark-r-xl);
+  --spark-radius-full: var(--spark-r-full);
+
+  /* ── Duration aliases ────────────────────────────────────── */
+  --spark-duration-fast: var(--spark-dur-fast);
+  --spark-duration-base: var(--spark-dur-base);
+  --spark-duration-slow: var(--spark-dur-slow);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VEHICLE THEME — Primary SNR-350 theme
+   ═══════════════════════════════════════════════════════════════ */
+
+.theme-vehicle {
+  /* ── Surfaces — semi-transparent so wallpaper bleeds through ─── */
+  --spark-bg:              rgba(4,7,13,0.0);
+  --spark-surface:         rgba(14,17,22,0.82);
+  --spark-surface-raised:  rgba(20,24,32,0.88);
+  --spark-surface-overlay: rgba(28,33,48,0.90);
+  --spark-surface-hover:   rgba(35,45,64,0.88);
+
+  /* ── Borders ────────────────────────────────────────────────── */
+  --spark-border:          var(--spark-slate-2);
+  --spark-border-strong:   var(--spark-slate-3);
+  --spark-border-focus:    var(--spark-blue-bright);
+
+  /* ── Text — WCAG AAA floor ──────────────────────────────────── */
+  --spark-text-primary:    #ffffff;
+  --spark-text-secondary:  #c4cdd9;
+  --spark-text-tertiary:   #8593a8;
+  --spark-text-disabled:   #4a5568;
+  --spark-text-inverse:    #000000;
+  --spark-text-on-accent:  #ffffff;
+
+  /* ── Accent ─────────────────────────────────────────────────── */
+  --spark-accent:          var(--spark-blue-bright);
+  --spark-accent-hover:    var(--spark-blue-pale);
+  --spark-accent-pressed:  var(--spark-blue);
+  --spark-accent-muted:    rgba(91,147,255,.15);
+  --spark-accent-glow:     rgba(91,147,255,.30);
+  --spark-accent-2:        var(--spark-cyan-bright);
+
+  /* ── Semantic ───────────────────────────────────────────────── */
+  --spark-danger:          #ff4d4d;
+  --spark-danger-bg:       var(--spark-danger-muted);
+  --spark-warning:         #ffb020;
+  --spark-warning-bg:      var(--spark-warning-muted);
+  --spark-success:         #2ed68a;
+  --spark-success-bg:      var(--spark-success-muted);
+
+  /* ── Effects ─────────────────────────────────────────────────── */
+  --spark-blur:            12px;
+  --spark-blur-heavy:      22px;
+
+  /* ── Elevation ───────────────────────────────────────────────── */
+  --spark-shadow-sm:       0 1px 4px rgba(0,0,0,.40);
+  --spark-shadow-md:       0 4px 16px rgba(0,0,0,.48);
+  --spark-shadow-lg:       0 8px 32px rgba(0,0,0,.56);
+  --spark-shadow-accent:   0 0 18px rgba(91,147,255,.28);
+
+  --spark-contrast-min:    7;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INDOOR THEME — Floating Glass
+   ═══════════════════════════════════════════════════════════════ */
+
+.theme-indoor {
+  --spark-bg:              var(--spark-cosmic);
+  --spark-surface:         color-mix(in srgb, var(--spark-graphite-2) 82%, transparent);
+  --spark-surface-raised:  color-mix(in srgb, var(--spark-slate) 74%, transparent);
+  --spark-surface-overlay: color-mix(in srgb, var(--spark-slate-2) 60%, transparent);
+  --spark-surface-hover:   color-mix(in srgb, var(--spark-slate-2) 70%, transparent);
+
+  --spark-border:          color-mix(in srgb, var(--spark-slate-3) 50%, transparent);
+  --spark-border-strong:   color-mix(in srgb, var(--spark-slate-4) 70%, transparent);
+  --spark-border-focus:    var(--spark-blue);
+
+  --spark-text-primary:    #eef1f8;
+  --spark-text-secondary:  #9aa4b8;
+  --spark-text-tertiary:   #60708a;
+  --spark-text-disabled:   #3d4a60;
+  --spark-text-inverse:    #0e1116;
+  --spark-text-on-accent:  #ffffff;
+
+  --spark-accent:          var(--spark-blue);
+  --spark-accent-hover:    var(--spark-blue-bright);
+  --spark-accent-pressed:  #2e68e8;
+  --spark-accent-muted:    rgba(61,125,255,.14);
+  --spark-accent-glow:     rgba(61,125,255,.35);
+  --spark-accent-2:        var(--spark-cyan);
+
+  --spark-danger:          #ff5d5d;
+  --spark-danger-bg:       var(--spark-danger-muted);
+  --spark-warning:         #ffb020;
+  --spark-warning-bg:      var(--spark-warning-muted);
+  --spark-success:         #35d68a;
+  --spark-success-bg:      var(--spark-success-muted);
+
+  --spark-blur:            18px;
+  --spark-blur-heavy:      30px;
+
+  --spark-touch-target:    44px;
+  --spark-touch-min:       44px;
+
+  --spark-shadow-sm:       0 1px 4px rgba(0,0,0,.28);
+  --spark-shadow-md:       0 4px 20px rgba(0,0,0,.36);
+  --spark-shadow-lg:       0 10px 40px rgba(0,0,0,.44);
+  --spark-shadow-accent:   0 0 24px rgba(61,125,255,.40);
+
+  --spark-contrast-min:    4.5;
+}

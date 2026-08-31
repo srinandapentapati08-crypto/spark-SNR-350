@@ -1,0 +1,25 @@
+# Maintains a persistent connection to gpsd and exposes the latest GPS
+# fix as a JSON HTTP endpoint on localhost:4177.
+# LinuxGpsAdapter.ts polls this endpoint from inside the Chromium renderer,
+# which cannot open TCP sockets or read device files directly.
+#
+# This service does not configure gpsd or reference specific GPS hardware.
+# GPS hardware selection and /etc/default/gpsd configuration are separate
+# from SPARK installation (see setup.sh and hardware bring-up notes).
+#
+# Install: sudo cp pi/systemd/spark-gps-bridge.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS GPS HTTP Bridge
+After=gpsd.service
+Wants=gpsd.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/spark-os
+ExecStart=/usr/bin/node pi/gps-server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

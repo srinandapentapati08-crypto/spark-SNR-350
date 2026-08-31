@@ -1,0 +1,16 @@
+# Serves the built dist/ folder on localhost:4173.
+# Install: sudo cp pi/systemd/spark-serve.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS Static Server
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/spark-os
+ExecStart=/usr/bin/serve -s dist -l 4173
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

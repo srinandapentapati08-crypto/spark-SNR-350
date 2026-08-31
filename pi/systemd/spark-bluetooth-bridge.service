@@ -1,0 +1,23 @@
+# Exposes BlueZ / bluetoothctl Bluetooth operations as JSON HTTP endpoints
+# on localhost:4176. LinuxBluetoothAdapter.ts calls these endpoints from
+# inside the Chromium renderer, which cannot execute shell commands directly.
+#
+# This service must start after bluetooth.service so that BlueZ is
+# ready when the first request arrives from the SPARK app.
+#
+# Install: sudo cp pi/systemd/spark-bluetooth-bridge.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS Bluetooth HTTP Bridge
+After=bluetooth.service dbus.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/spark-os
+ExecStart=/usr/bin/node pi/bluetooth-server.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+# Exposes NetworkManager / nmcli Wi-Fi operations as JSON HTTP endpoints
+# on localhost:4175. LinuxWiFiAdapter.ts calls these endpoints from inside
+# the Chromium renderer, which cannot execute shell commands directly.
+#
+# This service must start after NetworkManager so that nmcli is available
+# when the first request arrives from the SPARK app.
+#
+# Install: sudo cp pi/systemd/spark-wifi-bridge.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS Wi-Fi HTTP Bridge
+After=NetworkManager.service network.target
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/spark-os
+ExecStart=/usr/bin/node pi/wifi-server.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

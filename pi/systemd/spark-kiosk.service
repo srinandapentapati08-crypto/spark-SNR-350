@@ -1,0 +1,34 @@
+# Launches a minimal Wayland compositor (cage) running Chromium in
+# kiosk mode, pointed at the locally served SPARK build.
+# Requires spark-serve.service to be running first (see After=).
+# Install: sudo cp pi/systemd/spark-kiosk.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS Kiosk
+After=spark-serve.service network.target
+Requires=spark-serve.service
+
+[Service]
+Type=simple
+User=pi
+# XDG_RUNTIME_DIR must match the UID of the pi user (default UID 1000).
+# If your pi user has a different UID, adjust accordingly:
+#   id -u pi
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/bin/cage -- /usr/bin/chromium-browser \
+  --kiosk \
+  --noerrdialogs \
+  --disable-infobars \
+  --disable-session-crashed-bubble \
+  --disable-pinch \
+  --overscroll-history-navigation=0 \
+  --no-sandbox \
+  --disable-dev-shm-usage \
+  --enable-features=UseOzonePlatform \
+  --ozone-platform=wayland \
+  http://localhost:4173
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,25 @@
+# Exposes Linux backlight brightness controls as JSON HTTP endpoints
+# on localhost:4178. LinuxDisplayAdapter.ts calls these endpoints from
+# inside the Chromium renderer, which cannot read or write
+# /sys/class/backlight/* directly.
+#
+# The bridge discovers the backlight device at startup — no specific
+# device name is hardcoded. If no backlight device is available
+# (e.g. HDMI display), the bridge returns { available: false } and
+# SPARK continues normally without brightness control.
+#
+# Install: sudo cp pi/systemd/spark-display-bridge.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS Display HTTP Bridge
+After=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/spark-os
+ExecStart=/usr/bin/node pi/display-server.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

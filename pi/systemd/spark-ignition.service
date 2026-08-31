@@ -1,0 +1,19 @@
+# Watches the ignition-sense GPIO pin and triggers a clean shutdown
+# on ignition-off. Install: sudo cp pi/systemd/spark-ignition.service /etc/systemd/system/
+#
+# Runs as root because GPIO access requires elevated privileges.
+# UMask=0022 ensures /run/spark-power-state is world-readable so
+# spark-power-bridge.service (running as user pi) can read it.
+[Unit]
+Description=SPARK Ignition Watcher
+After=multi-user.target
+
+[Service]
+Type=simple
+UMask=0022
+ExecStart=/usr/bin/python3 /home/pi/spark-os/pi/scripts/ignition_watch.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

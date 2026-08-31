@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@import "./themes/tokens.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* ─── Keyframes ──────────────────────────────────────────────── */
+
+@keyframes spark-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes spark-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes spark-scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+@keyframes spark-slide-left {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes spark-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0   var(--spark-accent-glow); }
+  50%       { box-shadow: 0 0 20px var(--spark-accent-glow); }
+}
+
+/* ─── HUD boot-sequence keyframes ────────────────────────────── */
+
+@keyframes spark-spin-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes spark-spin-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+@keyframes spark-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes spark-ring-draw {
+  from { stroke-dashoffset: var(--spark-ring-circumference, 600); }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes spark-core-breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%       { transform: scale(1.06); opacity: 1;   }
+}
+
+@keyframes spark-materialize {
+  from { opacity: 0; transform: translateX(-6px); filter: blur(2px); }
+  to   { opacity: 1; transform: translateX(0);     filter: blur(0);  }
+}
+
+@keyframes spark-scanline-sweep {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(100%);  opacity: 0; }
+}
+
+/* ─── Boot screen v2 keyframes ───────────────────────────────── */
+
+/* Ready pulse — single soft bloom on ring complete */
+@keyframes spark-ready-pulse {
+  0%   { opacity: 0; transform: scale(0.92); }
+  40%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* Diagnostic row entrance — slower, floats up from further down */
+@keyframes spark-diag-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* Status text crossfade — text slides up as it changes */
+@keyframes spark-status-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Ring + centrepiece collapse on SYSTEM READY → dashboard */
+@keyframes spark-ring-collapse {
+  0%   { opacity: 1; transform: scale(1);    }
+  60%  { opacity: 0.6; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(0.45); }
+}
+
+/* Lightning bolt entrance */
+@keyframes spark-bolt-in {
+  from { opacity: 0; transform: scale(0.7) translateY(4px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0);   }
+}
+
+/* Boot screen — bike charge-in "electric current" sweep bar. Travels
+   left-to-right in lockstep with the bike's clip-path reveal (same
+   duration + linear timing, set together at the call site) so the
+   bright edge always sits exactly on the reveal boundary. */
+@keyframes spark-bike-current-sweep {
+  0%   { left: -14px;  opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { left: 100%;   opacity: 0; }
+}
+
+/* ─── Weather card animations ────────────────────────────────── */
+
+/* Sun rays / glow pulse */
+@keyframes spark-weather-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(1);    }
+  50%       { opacity: 1;    transform: scale(1.08); }
+}
+
+/* Cloud ambient glow ring */
+@keyframes spark-weather-glow {
+  0%, 100% { opacity: 0.10; }
+  50%       { opacity: 0.22; }
+}
+
+/* Cloud drift — left to right, very subtle */
+@keyframes spark-weather-drift {
+  0%, 100% { transform: translateX(0);   }
+  50%       { transform: translateX(3px); }
+}
+
+/* Rain drops falling */
+@keyframes spark-weather-rain {
+  0%   { opacity: 0;   transform: translateY(-4px); }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0;   transform: translateY(6px);  }
+}
+
+/* ─── Music equaliser bars ────────────────────────────────────── */
+
+@keyframes spark-equaliser {
+  from { transform: scaleY(0.3); }
+  to   { transform: scaleY(1);   }
+}
+
+/* ─── Ride status — live pulse dot ───────────────────────────── */
+
+@keyframes spark-status-dot-pulse {
+  0%   { box-shadow: 0 0 0 0 var(--spark-success); }
+  60%  { box-shadow: 0 0 0 5px rgba(46,214,138,0); }
+  100% { box-shadow: 0 0 0 0 rgba(46,214,138,0);   }
+}
+
+/* ─── Boot screen — SPARK acronym row loading bar ────────────── */
+
+@keyframes spark-bar-fill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ─── Boot screen ring fade-in (no translate) ────────────────── */
+@keyframes spark-ring-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Boot collapse → screen dissolve ───────────────────────── */
+/* Fades out with a soft white-blue glow — like a screen powering off */
+@keyframes spark-boot-to-dash {
+  0%   { opacity: 1; filter: brightness(1) blur(0px);   }
+  45%  { opacity: 0.9; filter: brightness(1.8) blur(1px); }
+  100% { opacity: 0;   filter: brightness(1) blur(0px);   }
+}
+
+/* ─── Shell UI keyframes ──────────────────────────────────────── */
+
+/* Weather card — sun pulse */
+@keyframes spark-weather-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%       { opacity: 1;    transform: scale(1.06); }
+}
+
+/* Weather card — ambient glow ring */
+@keyframes spark-weather-glow {
+  0%, 100% { opacity: 0.12; }
+  50%       { opacity: 0.28; }
+}
+
+/* Weather card — cloud drift */
+@keyframes spark-weather-drift {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* Weather card — rain drops */
+@keyframes spark-weather-rain {
+  0%   { opacity: 0;   transform: translateY(-4px); }
+  30%  { opacity: 1; }
+  100% { opacity: 0;   transform: translateY(6px); }
+}
+
+/* Ride status — live pulsing connection dot */
+@keyframes spark-status-dot-pulse {
+  0%   { box-shadow: 0 0 0 0   rgba(46,214,138,0.6); }
+  60%  { box-shadow: 0 0 0 6px rgba(46,214,138,0); }
+  100% { box-shadow: 0 0 0 0   rgba(46,214,138,0); }
+}
+
+/* Music search — equaliser bars */
+@keyframes spark-equaliser {
+  from { transform: scaleY(0.35); }
+  to   { transform: scaleY(1);    }
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--spark-bg, #000);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Prevent callouts on long-press (kiosk) */
+  -webkit-touch-callout: none;
+}
+
+/* ─── Scrollbar — thread-thin ────────────────────────────────── */
+
+::-webkit-scrollbar       { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--spark-border-strong);
+  border-radius: var(--spark-r-full);
+}
+
+/* ─── Form elements ──────────────────────────────────────────── */
+
+input, button, textarea, select {
+  font-family: var(--spark-font-body);
+  font-size: inherit;
+}
+
+input::placeholder {
+  color: var(--spark-text-tertiary);
+  opacity: 0.8;
+}
+
+input:focus { outline: none; }
+
+button { cursor: pointer; }
+
+/* ─── Transitions helper ─────────────────────────────────────── */
+
+.spark-transition {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--spark-dur-fast);
+  transition-timing-function: var(--spark-ease);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

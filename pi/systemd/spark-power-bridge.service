@@ -1,0 +1,22 @@
+# Exposes /run/spark-power-state as a JSON HTTP endpoint on localhost:4174.
+# The SPARK OS Chromium renderer (running in cage) cannot read filesystem
+# paths directly, so piAdapter.ts polls this bridge to determine ignition
+# state. This service must start after spark-ignition.service so that the
+# status file already exists when the first poll arrives.
+#
+# Install: sudo cp pi/systemd/spark-power-bridge.service /etc/systemd/system/
+[Unit]
+Description=SPARK OS Power-State HTTP Bridge
+After=spark-ignition.service multi-user.target
+Wants=spark-ignition.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/spark-os
+ExecStart=/usr/bin/node pi/power-server.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
